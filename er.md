@@ -1,6 +1,6 @@
 # ER: Requirements Specification Component
 
-> Newtify is a decentralized Collaborative News website, mantained by its users.
+> Newtify aims to bring a decentralized news website to the market, whose content is fully mantained by its users.
 
 ## A1: Newtify
 
