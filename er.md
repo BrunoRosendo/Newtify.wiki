@@ -1,6 +1,6 @@
 # ER: Requirements Specification Component
 
-> Newtify aims to bring a decentralized news website to the market, whose content is fully mantained by its users.
+> Newtify aims to bring a decentralized news system to the market, whose content is fully mantained by its users. This Web Application allows users to contribute to the community, by writiting news or reading them, and providing their feeback.
 
 ## A1: Newtify
 
