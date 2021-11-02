@@ -1,26 +1,34 @@
 # ER: Requirements Specification Component
 
-> Newtify aims to bring a decentralized news system to the market, whose content is fully mantained by its users. This Web Application allows users to contribute to the community, by writiting news or reading them, and providing their feeback.
+Newtify aims to bring an innovative news system to the market, whose content is fully mantained by its users. This Web Application allows users to contribute to the community, by writing news or reading them, and providing their feeback.
 
 ## A1: Newtify
 
-> The goal of the Newtify Project is the development of a Collaborative News platform mantained by its users. This is a tool that can be used by any person, independent of their age or interests,
-to both read and write news articles. A team of administrators is defined, which will be responsible for managing the system and ensuring the website guidelines are followed.
+The goal of the Newtify Project is the development of a Collaborative News platform mantained by its users. This is a tool that can be used by any person, independent of their age or 
+interests, to both read and write news articles. A team of administrators is defined, which will be responsible for managing the system and ensuring the website guidelines are followed.
 
-> This application allows the users to publish and vizualise news. What differentiates this product from other news websites is the decentralization and freedom of the articles.
-The relevance and reach of the these is defined by other users' feedback, based on their likes and comments. On another note, news are categorized by tags which allow users to search for specific
-themes or filter their feeds. They'll be able to propose new tags, which will then be reviewed by the admins.
 
-> Additionaly, each user will have a customized feed according to their likes and who they follow. Users reputation grows according to the feedback they receive in their activity and their reputation
-is separated into categories, displaying their areas of expertise.
+This application allows the users to publish and vizualise news. What differentiates this product from other news websites is the absense of specialized authors and the consequent freedom 
+of the articles, providing equal oportunities to all the writers. Their relevance and reach is defined by other users' feedback.
 
-> There are two types of authenticated users, the system managers and the common user. The former has complete access and modification privileges, allowing him to monitor and regulate the website,
-including users and publications' reports. On the other hand, common users may create and read posts, comment and evaluate them, as well as add other users to their network. Regarding the non-authenticated users,
-they will only be able to read posts, without being able to interact with them in any way. 
 
-> The Application has an adaptive design, providing the end-user a pleasant browsing experience, regardless of the device's specifications. It also includes an intuitive user interface, that allows
-users to customize and filter their preferences.
+Users are separated into groups with different permissions. These groups include: the non-authenticated users, called visitors; the authenticated users, with an account registered 
+in the system; and the administrators.
 
+
+The main page of the application displays a news feed. These are categorized by tags which describe the given article, allowing users to search for specific themes and filter that feed.
+Additionally, the articles may receive feedback, in the form of comments, likes or dislikes. There is a system of user profiles which contain information about them, including their
+personal data, areas of expertise and published articles.
+
+
+Visitors will only be able to read and search articles, without interacting with them in any way, see profiles and create an account. Additionally, the authenticated users may create 
+articles and provide feedback on them. They will also be able to specify their preferred tags and follow other users, which will be used to customize their feed. In order to expand the 
+reach of the website, they can propose new tags. Finally, they can customize their profile. Administrators can do everything other users can and manage the website by deleting posts,
+deactivating accounts and accepting new tags.
+
+
+The Application has an adaptive design, providing the end-user a pleasant browsing experience, regardless of the device's specifications. It also includes an intuitive user interface, 
+that allows users to customize and filter their preferences, providing an easy navegation system.
 
 ---
 
