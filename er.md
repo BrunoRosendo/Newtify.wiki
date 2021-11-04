@@ -1,105 +1,286 @@
 # ER: Requirements Specification Component
 
-Newtify aims to bring an innovative news system to the market, whose content is fully mantained by its users. This Web Application allows users to contribute to the community, by writing news or reading them, and providing their feeback.
+  
+
+Newtify aims to bring an innovative news system to the market, whose content is fully maintained by its users. This Web Application allows users to contribute to the community, by writing news or reading them, and providing their feedback.
+
+
 
 ## A1: Newtify
 
-The goal of the Newtify Project is the development of a Collaborative News platform mantained by its users. This is a tool that can be used by any person, independent of their age or 
-interests, to both read and write news articles. A team of administrators is defined, which will be responsible for managing the system and ensuring the website guidelines are followed.
+  
 
-This application allows the users to publish and vizualise news. What differentiates this product from other news websites is the absense of specialized authors and the consequent freedom 
-of the articles, providing equal oportunities to all the writers. Their relevance and reach is defined by other users' feedback.
+The goal of the Newtify Project is the development of a Collaborative News platform maintained by its users. This is a tool that can be used by any person, independent of their age or interests, to both read and write news articles. A team of administrators is defined, which will be responsible for managing the system and ensuring the website guidelines are followed.
+
+
+This application allows the users to publish and visualize news. What differentiates this product from other news websites is the absence of specialized authors and the consequent freedom of the articles, providing equal opportunities to all the writers. Their relevance and reach is defined by other users' feedback.
+
 
 Users are separated into groups with different permissions. These groups include: the visitors; the authenticated users, with an account registered in the system, that have all the permissions visitors have and some more; and the administrators, which are the most unrestricted group.
 
+
 The main page of the application displays a news feed. These are described by tags (between one and three), allowing all the users to search for specific articles and filter their feed. Visitors will only be able to read them, see user profiles and create an account.
 
-On the other hand, the authenticated users may create articles and provide feedback to them, in the form of comments, likes or dislikes. They will also have a profile which contains information about themselves, including their user name, avatar, nationality, age and description, which they can customize. It'll also automatically display their published articles and areas of expertise (based on their article's feedback and corresponding tags). Additionally, they will be able to specify their preferred tags and follow other users, which is used to customize their feed. In order to expand the reach of the website, they can propose new tags.
 
-Regarding administrators, they are also capable of managing the website by deleting posts, deactivating accounts and accepting new tags.
-
-
-The Application has an adaptive design, providing the end-user a pleasant browsing experience, regardless of the device's specifications. It also includes an intuitive user interface, 
-that allows users to customize and filter their preferences, providing an easy navegation system.
-
----
+On the other hand, the authenticated users may create articles and provide feedback to them, in the form of comments, likes or dislikes. They will also have a profile which contains information about themselves, including their username, avatar, nationality, age and description, which they can customize. It'll also automatically display their published articles and areas of expertise (based on their article's feedback and corresponding tags). Additionally, they will be able to specify their preferred tags and follow other users, which is used to customize their feed. In order to expand the reach of the website and maintain its integrity, they can propose new tags and report other users. The website also includes a messaging system for users to use, with a specified inbox and a message feed between each user in contact.
 
 
-## A2: Actors and User stories
+Regarding administrators, they are also capable of managing the website by deleting posts, analyzing reports, deactivating accounts and accepting new tags.
+  
 
-> Brief presentation of the artefact goals.
+The Application has an adaptive design, providing the end-user a pleasant browsing experience, regardless of the device's specifications. It also includes an intuitive user interface, that allows users to customize and filter their preferences, providing an easy navigation system.
 
+
+---  
+  
+
+## A2: Actors and User stories (Collaborative News)
+
+This artifact contains the specification of the actors and their user stories, describing the interaction of these actors with the system, serving as a support to the future development of the application.
+There will also be an explanation of supplementary requirements, such as business rules, technical and other non-functional requirements of the system.
+  
+  
 
 ### 1. Actors
 
+  
+
 ![Diagram identifying actors and their relationships](actors.png)
 
-> Table identifying actors, including a brief description.
+| Identifier         | Description                                                                                                                                                 |
+|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| User               | Generic user that has access to public information, such as news articles and user profiles                                                                 |
+| Visitor            | Unauthenticated user that has the ability to sign-up and sign-in                                                                                            |
+| Authenticated User | A user that can create articles, comment and like/dislike them, edit their profile, interact with other users, propose and choose their favorite tags       |
+| Administrator      | An authenticated user that manages users and articles, by deactivating accounts, removing articles and comments, analyzing user reports and tag proposals   |
+| Suspended User     | A user, with a previously created account, that lost his privileges as an authenticated user                                                                |
+| Authentication API | External API that can be used to register or authenticate into the system (Google, Facebook)                                                                |
+| Share API          | External API that allows a user to share articles to the desired platform (Facebook, Twitter, Instagram)                                                    |
+
+            Table 1: Table identifying the diferent actors and its descriptions
 
 
 ### 2. User Stories
 
-> User stories organized by actor.  
-> For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
+For the Newtify Platform, consider the user stories that are presented in the following sections.
 
-#### 2.1. Actor 1
+#### 2.1. User
+| Identifier | Name                           | Priority | Description                                                                                                                                                  |
+|------------|--------------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| US001      | See Home feed                  | high     | As a *User*, I want to see a feed of news in the Home Page, so that I can view the currently trending articles                                               |
+| US002      | Read articles                  | high     | As a *User*, I want to open an article's page, so that I can view all the details about it                                                                   |
+| US003      | Read comments                  | high     | As a *User*, I want to read comments in an article, so that I can view other people's opinions and thoughts                                                  |
+| US004      | See likes/dislikes             | high     | As a *User*, I want to see how many likes and dislikes a given article or comment has, so that I can quickly understand how it was received by the community |
+| US005      | Search                         | high     | As a *User*, I want to search articles and profiles by diverse parameters, so that I can easily find what I desire                                           |
+| US006      | Filter                         | high     | As a *User*, I want to filter the feed, so that I can find articles which are more relevant to me                                                            |
+| US007      | View profiles                  | high     | As a *User*, I want to view other users' profile, so that I can know more about them and see their articles                                                  |
+| US008      | See About Us                   | medium   | As a *User*, I want to visit the About Us page, so that I can see more information about the website and its creators                                        |
+| US009      | View guidelines                | medium   | As a *User*, I want to see the platform guidelines, so that I am aware of their rules and ideals                                                             |
+| US010      | Share articles                 | medium   | As a *User*, I want to be able to share articles in social media, so that I can show them to my friends                                                      |
+| US011      | Check if content's been edited | low      | As a *User*, I want to see whether an article or comment has been edited, so that I know if there's been any change since its publication                    |
+| US012      | Consult FAQ                    | low      | As a *User*, I want to consult the FAQ page, so that I can clarify common questions                                                                          |
 
-#### 2.2. Actor 2
+                Table 2: Table identifying User Stories and its descriptions
 
-#### 2.N. Actor n
+#### 2.2. Visitor
 
+| Identifier | Name                  | Priority | Description                                                                                                                               |
+|------------|-----------------------|----------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| US101      | Sign-in               | high     | As a *Visitor*, I want to sign in the website, so that I can use all the features that are only available to authenticated users          |
+| US102      | Sign-up               | high     | As a *Visitor*, I want to register in the website, so that I can own a personal account and become an authenticated user                  |
+| US103      | Sign-in with Auth API | medium   | As a *Visitor*, I want to sign in through an external API, so that I can be easily authenticated                                          |
+| US104      | Sign-up with Auth API | medium   | As a *Visitor*, I want to sign up through an external API, so that I can create an account connected to an external account I already own |
+| US105      | Recover password      | medium   | As a *Visitor*, I want to be able to recover my password through e-mail, so that I can reclaim my account in case I forget my password    |
+
+                Table 3: Table identifying Visitor Stories and its descriptions
+
+
+#### 2.3. Authenticated User
+| Identifier |           Name          | Priority | Description                                                                                                                                                      |
+|------------|:-----------------------:|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| US201      | Logout                  | High     | As an <em>Authenticated User</em>, I want to be able, so that I can log out of my account                                                                        |
+| US202      | View Personal Profile   | High     | As an <em>Authenticated User</em>, I want to be able to visit my own profile, so that I check what others can see about me (e.g username, posts, description...) |
+| US203      | Edit Personal Profile   | High     | As an <em>Authenticated User</em>, I want to be able to edit my own profile, so that I can update information (e.g changing password, username, avatar...)       |
+| US204      | Delete Account          | High     | As an <em>Authenticated User</em>, I want to be able to delete my account, so that I can erase my information on the system                                      |
+| US205      | Post Article            | High     | As an <em>Authenticated User</em>, I want to be able to post an article with specific tags, so that other users can see it                                       |
+| US206      | Edit Article            | High     | As an <em>Authenticated User</em>, I want to be able to edit an already posted article, so that I update information about it                                    |
+| US207      | Delete Article          | High     | As an <em>Authenticated User</em>, I want to be able to delete a previous post, so that an article I wrote is no longer visible to anyone                        |
+| US208      | Like Article            | High     | As an <em>Authenticated User</em>, I want to be able to like an article, so that I can provide a positive feedback to it                                         |
+| US209      | Dislike Article         | High     | As an <em>Authenticated User</em>, I want to be able to dislike an article, so that I can provide a negative feedback to it                                      |
+| US210      | Remove Like Article     | High     | As an <em>Authenticated User</em>, I want to be able to remove the like I gave on an article, so that I can remove my positive feedback about it                 |
+| US211      | Remove Dislike Article  | High     | As an <em>Authenticated User</em>, I want to be able to remove the dislike I gave on an article, so that I can remove my negative feedback about it              |
+| US212      | Remove Article Feedback | High     | As an <em>Authenticated User</em>, I want to be able to remove the feedback (like, dislike) I gave to an article, so that other users cannot see it anymore      |
+| US213      | See Customized Feed     | High     | As an <em>Authenticated User</em>, I want to be able to see my customized feed, so that I can see articles about my preferred tags and posted by Users I follow  |
+| US214      | Edit Comment            | High     | As an <em>Authenticated User</em>, I want to be able to edit a comment I made to an article, so that I change what other users can see about it                  |
+| US215      | Remove Comment          | High     | As an <em>Authenticated User</em>, I want to be able to remove a comment I made to an article, so that other users cannot see it anymore                         |
+| US216      | Comment Feedback        | High     | As an <em>Authenticated User</em>, I want to be able to give feedback (like, dislike and comment) to a comment, so that I can express my opinion about it        |
+| US217      | Follow User             | High     | As an <em>Authenticated User</em>, I want to be able to follow an Authenticated User, so that I can see his posts on my customized feed                          |
+| US218      | Unfollow User           | High     | As an <em>Authenticated User</em>, I want to be able to unfollow an Authenticated User, so that my customized feed is not influenced with it                     |
+| US219      | See Followed Users      | High     | As an <em>Authenticated User</em>, I want to be able to see a list of users that I follow, so that I can manage it                                               |
+| US220      | See Preferred Tags      | High     | As an <em>Authenticated User</em>, I want to be able to see my favorite tags, so that other users will see the tags that prefer                                  |
+| US221      | Change Preferred Tags   | High     | As an <em>Authenticated User</em>, I want to be able to choose, change or delete my preferred tags, so that my feed gets customized according to them            |
+| US222      | Notifications           | Medium   | As an <em>Authenticated User</em>, I want to be notified of new activity in my content, so that I can keep up with the feedback i receive                        |
+| US223      | Propose New Tags        | Medium   | As an <em>Authenticated User</em>, I want to be able to propose new tags to administrators, so that I can help with the improvement of the application           |
+| US224      | See Message Inbox       | Medium   | As an <em>Authenticated User</em>, I want to be able to see my messages Inbox, so that I can see the people I'm in contact with                                  |
+| US225      | Send Message            | Medium   | As an <em>Authenticated User</em>, I want to be able to send messages to other users, so that I can communicate with them                                        |
+| US226      | Receive Message         | Medium   | As an <em>Authenticated User</em>, I want to be able to receive messages from other users, so that they can communicate with me                                  |
+| US227      | See Message Thread      | Medium   | As an <em>Authenticated User</em>, I want to be able to see the thread of messages that I have with an user, so that I can see the conversation history          |
+
+            Table 4: Table identifying Athenticated User Stories and its descriptions
+#### 2.4. Administrator
+
+| Identifier | Name                   | Priority | Description                                                                                                                                      |
+|------------|------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| US301      | Delete Posts           | High     | As an *Administrator*, I want to be able to delete posts, so that the system rules are maintained                                       |
+| US302      | Suspend User Account   | High     | As an *Administrator*, I want to be able to suspend an user account, so that he cannot log in for a period of time                               |
+| US303      | Delete Comments        | High     | As an *Administrator*, I want to be able to delete comments, so that the system rules are maintained                                               |
+| US304      | See Reports            | High     | As an *Administrator*, I want to be able to see the reports done by other users, so that I can analyze them and take measures about them         |
+| US305      | Unsuspend User Account | High     | As an *Administrator*, I want to be able to unsuspend an user account, so that he can log in into it again                                       |
+| US306      | Accept Tag             | High     | As an *Administrator*, I want to be able to accept a new tag proposed by *Authenticated Users*, so that they can use it                        |
+| US307      | Profile Identification | High     | As an *Administrator*, I want to have an Identification on my profile, so that other users can see that I'm an *Administrator*                     |
+| US307      | Remove Tag             | Medium   | As an *Administrator*, I want to be able to remove an existing tag of the system, so that It cannot be used anymore                              |
+| US308      | See Suspended Users    | Medium   | As an *Administrator*, I want to be able to see all the suspended users, so that I can manage the application suspensions                        |
+| US309      | See Suspension History | Low      | As an *Administrator*, I want to be able to see all the users that have been suspended at least one time, so that I can check users previous behavior |
+
+            Table 5: Table identifying Administrator Stories and its descriptions
+
+#### 2.5. Suspended User
+| Identifier | Name                              | Priority | Description                                                                                                                        |
+|------------|-----------------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------|
+| US401      | View remaining time of suspension | high     | As a *Suspended User*, I want to see the remaining time of my suspension, so that I can know when it ends                          |
+| US402      | Blocked log-in                    | high     | As a *Suspended User*, I want to be alerted why I'm unable to login, so that I can understand why the log-in action is not working |
+| US403      | Notification of Suspension        | medium   | As a *Suspended User*, I want to receive an email notifying that I was suspended with the respective reason, so that I can acknowledge my account status      |
+
+
+            Table 6: Table identifying Suspended User Stories and its descriptions
+  
 
 ### 3. Supplementary Requirements
-
-> Section including business rules, technical requirements, and restrictions.  
-> For each subsection, a table containing identifiers, names, and descriptions for each requirement.
+This section contains business rules, technical requirements and other non-functional requirements on the project.
 
 #### 3.1. Business rules
+The following table contains the most important business rules of our system.
 
+| Identifier | Name                              | Description                                                                                                                                                                              |
+|------------|-----------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| BR01       | User interaction with own content | Users are free to comment their own news articles. However, they are not allowed to like or dislike them, as this could influence the outcome of their reputation and areas of expertise |
+| BR02       | Account deletion                  | When an account is deleted, the articles, comments and likes/dislikes they've published remain on the website, but anonymously                                                           |
+| BR03       | Account suspension visibility     | When an account is suspended, the articles and comments they've published remain on the website anonymously, unless the admin decides otherwise                                          |
+| BR04       | Account suspension reason         | An administrator must only suspend a user in case of violation of Newtify's guidelines, and never for personal reasons                                                                   |
+| BR05       | Publication dates                 | News articles publication date must be earlier than the current one                                                                                                                      |
+| BR06       | Authored content deletion         | An article or comment cannot be deleted by its author if it has votes or comments                                                                                                        |
+| BR07       | Comments deletion                 | When a comment is deleted, it's seen as an empty comment with a "deleted" message and its replies remain                                                                                 |
+| BR08       | Article deletion                  | When an article is deleted, all the information connected with it is also erased, including the comments                                                                                 |
+| BR09       | User reputation                   | User reputation is dependent on the likes and dislikes received on his articles or comments                                                                                              |
+| BR10       | Admin reports                     | An administrator cannot review reports against him                                                                                                                                       |
+| BR11       | Limited number of tags            | Each article must contain between 1 and 3 tags                                                                                                                                           |
+| BR12       | Minimum age                       | Users must have a minimum age of 12 years old to use the website                                                                                                                        |
+                Table 7: Table identifying Business Rules and its descriptions
 #### 3.2. Technical requirements
+The following table contains the technical aspects the system must meet, such as performance-related issues, reliability issues and availability issues. The 3 most critical requirements are highlighted below.
+
+| Identifier | Name            | Description                                                                                                                                                                                                                                                                       |
+|------------|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|**TR01**      | **Performance**     | **The system should have response times shorter than 2s to ensure the user's attention**                                                                                                                                                                                              |
+| TR02       | Robustness      | The system must be prepared to handle and continue operating when runtime errors occur                                                                                                                                                                                            |
+| **TR03**       | **Scalability**     | **The system must be prepared to deal with the growth in the number of users and their actions**                                                                                                                                                                                     |
+| TR04       | Accessibility   | The system must ensure that everyone can access the pages, regardless of whether they have any handicap or not, or the Web browser they use                                                                                                                                       |
+| TR05       | Availability    | The system must be available 99 percent of the time in each 24-hour period                                                                                                                                                                                                        |
+| **TR06**       | **Usability**       | **The system should be simple and easy to use. The Newtify platform is designed to be used by people of all ages and interests, with or without technical experience**                                                                                                                |
+| TR07       | Web application | The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP).  It is critical that the system is easily accessible from anywhere without the need to install specific applications or software, adopting standard web technologies. |
+| TR08       | Portability     | The server-side system should work across multiple platforms (Linux, Mac OS, etc.).  Newtify's destined for personal use. To make it easily available to a large user base, it should be platform-independent.                                                                    |
+| TR09       | Security        | The system shall protect private information from unauthorised access                                                                                                                                                                                                             |                                                                                                                                                                                      |
+| TR10       | Ethics          | The system must respect the ethical principles in software development (for example, personal user details, or usage data, should not be collected nor shared without full acknowledgement and authorization from its owner)                                                      |
+
+            Table 8: Table identifying Technical Requirements and its descriptions
 
 #### 3.3. Restrictions
 
+The following table contains some restrictions the project must follow.
+
+| Identifier | Name        | Description                                                                                              |
+|------------|-------------|----------------------------------------------------------------------------------------------------------|
+| C01        | Deadline    | The system should be ready to be used adt the end of this semester.                                             |
+| C02        | Team Size   | The system must be developed by a team of no more than four students.                                    |
+| C03        | Development | The system must be developed following the rules and structure proposed by the professor of the classes. |
+
+            Table 9: Table identifying Project Restrictions and its descriptions
+  
 
 ---
 
+  
+  
 
 ## A3: Information Architecture
 
+  
+
 > Brief presentation of the artefact goals.
 
+  
+  
 
 ### 1. Sitemap
 
-> Sitemap presenting the overall structure of the web application.  
-> Each page must be identified in the sitemap.  
+  
+
+> Sitemap presenting the overall structure of the web application.
+
+> Each page must be identified in the sitemap.
+
 > Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
 
+  
+  
 
 ### 2. Wireframes
 
+  
+
 > Wireframes for, at least, two main pages of the web application.
+
 > Do not include trivial use cases.
 
+  
+  
 
 #### UIxx: Page Name
 
+  
+
 #### UIxx: Page Name
 
+  
+  
 
 ---
 
+  
+  
 
 ## Revision history
 
+  
+
 Changes made to the first submission:
+
 1. Item 1
+
 1. ...
 
+  
+
 ***
+
 GROUP2111, 26/10/2021
 
+  
+
 * Bruno Rosendo, up201906334@fe.up.pt
+
 * João Mesquita, up201906682@fe.up.pt
+
 * Jorge Costa, up201706518@fe.up.pt
+
 * Rui Alves, up201905853@fe.up.pt
