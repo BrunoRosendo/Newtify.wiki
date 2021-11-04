@@ -7,24 +7,16 @@ Newtify aims to bring an innovative news system to the market, whose content is 
 The goal of the Newtify Project is the development of a Collaborative News platform mantained by its users. This is a tool that can be used by any person, independent of their age or 
 interests, to both read and write news articles. A team of administrators is defined, which will be responsible for managing the system and ensuring the website guidelines are followed.
 
-
 This application allows the users to publish and vizualise news. What differentiates this product from other news websites is the absense of specialized authors and the consequent freedom 
 of the articles, providing equal oportunities to all the writers. Their relevance and reach is defined by other users' feedback.
 
+Users are separated into groups with different permissions. These groups include: the visitors; the authenticated users, with an account registered in the system, that have all the permissions visitors have and some more; and the administrators, which are the most unrestricted group.
 
-Users are separated into groups with different permissions. These groups include: the non-authenticated users, called visitors; the authenticated users, with an account registered 
-in the system; and the administrators.
+The main page of the application displays a news feed. These are described by tags (between one and three), allowing all the users to search for specific articles and filter their feed. Visitors will only be able to read them, see user profiles and create an account.
 
+On the other hand, the authenticated users may create articles and provide feedback to them, in the form of comments, likes or dislikes. They will also have a profile which contains information about themselves, including their user name, avatar, nationality, age and description, which they can customize. It'll also automatically display their published articles and areas of expertise (based on their article's feedback and corresponding tags). Additionally, they will be able to specify their preferred tags and follow other users, which is used to customize their feed. In order to expand the reach of the website, they can propose new tags.
 
-The main page of the application displays a news feed. These are categorized by tags which describe the given article, allowing users to search for specific themes and filter that feed.
-Additionally, the articles may receive feedback, in the form of comments, likes or dislikes. There is a system of user profiles which contain information about them, including their
-personal data, areas of expertise and published articles.
-
-
-Visitors will only be able to read and search articles, without interacting with them in any way, see profiles and create an account. Additionally, the authenticated users may create 
-articles and provide feedback on them. They will also be able to specify their preferred tags and follow other users, which will be used to customize their feed. In order to expand the 
-reach of the website, they can propose new tags. Finally, they can customize their profile. Administrators can do everything other users can and manage the website by deleting posts,
-deactivating accounts and accepting new tags.
+Regarding administrators, they are also capable of managing the website by deleting posts, deactivating accounts and accepting new tags.
 
 
 The Application has an adaptive design, providing the end-user a pleasant browsing experience, regardless of the device's specifications. It also includes an intuitive user interface, 
