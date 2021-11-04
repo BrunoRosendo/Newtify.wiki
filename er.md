@@ -32,7 +32,8 @@ that allows users to customize and filter their preferences, providing an easy n
 
 ### 1. Actors
 
-> Diagram identifying actors and their relationships.  
+![Diagram identifying actors and their relationships](actors.png)
+
 > Table identifying actors, including a brief description.
 
 
