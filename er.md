@@ -44,6 +44,7 @@ There will also be an explanation of supplementary requirements, such as busines
 ### 1. Actors
 
 ![Diagram identifying actors and their relationships](actors.png)
+            Figure 1: Diagram identifying actors and their relationships
 
 | Identifier         | Description                                                                                                                                                 |
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -220,25 +221,26 @@ This artefact shows an overview of the information architecture of the applicati
 ### 1. Sitemap
 
 ![The website's sitemap](sitemap.png)
+            Figure 2: Newtify's sitemap
 
 ### 2. Wireframes
 
-  
+Here are the wireframes of the most important pages of the website. Each one has a list of descriptions clarifying some elements of the page.
 
-> Wireframes for, at least, two main pages of the web application.
+#### UI01: Home Page
 
-> Do not include trivial use cases.
+![Home Page's Wireframe](home_wireframe.png)
+            Figure 3: Wireframe showing the layout of the Home Page
 
-  
-  
+1. Quick access to the search feature, for either articles or users
+2. Icons that allow access to the notifications and messages pages. The dot below the envelope icon is alerting for a new message.
+3. The admin panel, inside the user dropdown menu, is only available for administrators of the website.
+4. This button redirects the user to a page where he can write an article. If the user isn't authenticated, he's redirected to the log-in page instead.
+5. This section allows for the filtering of the news feed. The rightmost icon will allow the user to filter it by tags.
+6. When the `load more` button is used, more articles will appear in the same page, increasing its vertical size.
 
-#### UIxx: Page Name
+#### UI13: Article Page
 
-  
-
-#### UIxx: Page Name
-
-  
   
 
 ---
