@@ -43,8 +43,6 @@ There will also be an explanation of supplementary requirements, such as busines
 
 ### 1. Actors
 
-  
-
 ![Diagram identifying actors and their relationships](actors.png)
 
 | Identifier         | Description                                                                                                                                                 |
@@ -215,25 +213,13 @@ The following table contains some restrictions the project must follow.
 
 ## A3: Information Architecture
 
-  
-
-> Brief presentation of the artefact goals.
-
-  
-  
+This artefact shows an overview of the information architecture of the application being developed. It is subdivided into the following sections:
+- A sitemap, showing the relationship between the different pages of the website and how the information fits together. This will help to expose the user requisites and raise new ones.
+- A group of wireframes, used to show the planned page layout and design. This will allow to pratically test the user interface of the system. 
 
 ### 1. Sitemap
 
-  
-
-> Sitemap presenting the overall structure of the web application.
-
-> Each page must be identified in the sitemap.
-
-> Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
-
-  
-  
+![The website's sitemap](sitemap.png)
 
 ### 2. Wireframes
 
