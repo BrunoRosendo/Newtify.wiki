@@ -256,8 +256,18 @@ Here are the wireframes of the most important pages of the website. Each one has
 
 #### UI20: User Profile
 
+![Profile Page's Wireframe](profile_wireframe.png)
+
+        Figure 5: Wireframe showing a profile, from the perspective of another user
+
+1. Quick access to the search feature, for either articles or users
+2. Icons that allow access to the notifications and messages pages. The dot below the bell icon is alerting for a new notification.
+3. Graph exposing the user's areas of expertise and his reputation on those areas.
+4. This section includes buttons for sending a message and following/unfollowing the user, as well as displaying the number of followers.
+5. The bar provides a visual representation of the user's reputation shown below. The righmost icon allows other users to report him.
+6. When the `load more` button is used, more articles will appear in the same page, increasing its vertical size.
+
 ---
-  
   
 
 ## Revision history
