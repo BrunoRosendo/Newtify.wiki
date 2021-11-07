@@ -124,7 +124,7 @@ For the Newtify Platform, consider the user stories that are presented in the fo
 | US225      | See Message Inbox       | Medium   | As an <em>Authenticated User</em>, I want to be able to see my messages Inbox, so that I can see the people I'm in contact with                                  |
 | US226      | Send Message            | Medium   | As an <em>Authenticated User</em>, I want to be able to send messages to other users, so that I can communicate with them                                        |
 | US227      | Receive Message         | Medium   | As an <em>Authenticated User</em>, I want to be able to receive messages from other users, so that they can communicate with me                                  |
-| US228      | See Message Thread      | Medium   | As an <em>Authenticated User</em>, I want to be able to see the thread of messages that I have with an user, so that I can see the conversation history          |
+| US228      | See Message Thread      | Medium   | As an <em>Authenticated User</em>, I want to be able to see the thread of messages that I have with a user, so that I can see the conversation history          |
 
             Table 4: Table identifying Athenticated User Stories and its descriptions
 #### 2.4. Administrator
@@ -132,10 +132,10 @@ For the Newtify Platform, consider the user stories that are presented in the fo
 | Identifier | Name                   | Priority | Description                                                                                                                                      |
 |------------|------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------|
 | US301      | Delete articles           | high     | As an *Administrator*, I want to be able to delete articles, so that the system rules are maintained                                       |
-| US302      | Suspend user account   | high     | As an *Administrator*, I want to be able to suspend an user account, so that he cannot log in for a period of time                               |
+| US302      | Suspend user account   | high     | As an *Administrator*, I want to be able to suspend a user's account, so that he cannot log in for a period of time                               |
 | US303      | Delete comments        | high     | As an *Administrator*, I want to be able to delete comments, so that the system rules are maintained                                               |
 | US304      | See reports            | high     | As an *Administrator*, I want to be able to see the reports done by other users, so that I can analyze them and take measures about them         |
-| US305      | Unsuspend user account | high     | As an *Administrator*, I want to be able to unsuspend an user account, so that he can log in into it again                                       |
+| US305      | Unsuspend user account | high     | As an *Administrator*, I want to be able to unsuspend a user account, so that he can log in into it again                                       |
 | US306      | Accept/Reject news tags             | high     | As an *Administrator*, I want to be able to accept a new tag proposed by *Authenticated Users*, so that they can use it, or reject                        |
 | US307      | Profile identification | high     | As an *Administrator*, I want to have an Identification on my profile, so that other users can see that I'm an *Administrator*                     |
 | US307      | Remove tag             | medium   | As an *Administrator*, I want to be able to remove an existing tag of the system, so that It cannot be used anymore                              |
