@@ -44,7 +44,7 @@ There will also be an explanation of supplementary requirements, such as busines
 ### 1. Actors
 
 ![Diagram identifying actors and their relationships](actors.png)
-            Figure 1: Diagram identifying actors and their relationships
+              Figure 1: Diagram identifying actors and their relationships
 
 | Identifier         | Description                                                                                                                                                 |
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
