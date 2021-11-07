@@ -44,6 +44,7 @@ There will also be an explanation of supplementary requirements, such as busines
 ### 1. Actors
 
 ![Diagram identifying actors and their relationships](actors.png)
+
               Figure 1: Diagram identifying actors and their relationships
 
 | Identifier         | Description                                                                                                                                                 |
@@ -221,6 +222,7 @@ This artefact shows an overview of the information architecture of the applicati
 ### 1. Sitemap
 
 ![The website's sitemap](sitemap.png)
+
             Figure 2: Newtify's sitemap
 
 ### 2. Wireframes
@@ -230,6 +232,7 @@ Here are the wireframes of the most important pages of the website. Each one has
 #### UI01: Home Page
 
 ![Home Page's Wireframe](home_wireframe.png)
+
             Figure 3: Wireframe showing the layout of the Home Page
 
 1. Quick access to the search feature, for either articles or users
@@ -242,6 +245,7 @@ Here are the wireframes of the most important pages of the website. Each one has
 #### UI13: Article Page
 
 ![Article Page's Wireframe](article_wireframe.png)
+
             Figure 4: Wireframe showing the layout of an article's page
 
 1. Quick access to the search feature, for either articles or users
