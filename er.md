@@ -272,14 +272,7 @@ Here are the wireframes of the most important pages of the website. Each one has
 
 ## Revision history
 
-  
-
 Changes made to the first submission:
-
-1. Item 1
-
-1. ...
-
   
 
 ***
@@ -288,7 +281,7 @@ GROUP2111, 26/10/2021
 
   
 
-* Bruno Rosendo, up201906334@fe.up.pt
+* Bruno Rosendo, up201906334@fe.up.pt (Editor)
 
 * João Mesquita, up201906682@fe.up.pt
 
