@@ -241,10 +241,18 @@ Here are the wireframes of the most important pages of the website. Each one has
 
 #### UI13: Article Page
 
-  
+![Article Page's Wireframe](article_wireframe.png)
+            Figure 4: Wireframe showing the layout of an article's page
+
+1. Quick access to the search feature, for either articles or users
+2. Icons that allow access to the notifications and messages pages. The dot below the envelope icon is alerting for a new message.
+3. This icon allows the author to edit his article. It only appears if the user wrote the given article.
+4. Tags which quickly describe the content of the article.
+5. Graph exposing the author's areas of expertise and his reputation on those areas.
+
+#### UI20: User Profile
 
 ---
-
   
   
 
