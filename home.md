@@ -1,6 +1,6 @@
 # Newtify
 
-> Project vision.
+Newtify aims to bring an innovative news system to the market, whose content is fully maintained by its users. This Web Application allows users to contribute to the community, by writing news or reading them, and providing their feedback.
 
 ## Project Components
 
