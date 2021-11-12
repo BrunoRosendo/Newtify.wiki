@@ -17,6 +17,7 @@ The objective of this artefact is to showcase the platform's conceptual data mod
 | Identifier | Name          | Description                                                                                   |
 |------------|---------------|-----------------------------------------------------------------------------------------------|
 | BR13       | Proposed Tags | The name of the proposed tags can't be the same as an existing tag or an already proposed one |
+| BR14       | Image Placeholders | If the user doesn't specify an image in the article's thumbnail or the user's profile then a placeholder will be used instead |
 
                 Table 1: Table identifying Business Rules and its descriptions
 
