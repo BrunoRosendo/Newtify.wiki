@@ -1,19 +1,24 @@
 # EBD: Database Specification Component
 
-> Project vision.
+Newtify aims to bring an innovative news system to the market, whose content is fully maintained by its users. This Web Application allows users to contribute to the community, by writing news or reading them, and providing their feedback.
 
 ## A4: Conceptual Data Model
 
-> Brief presentation of the artefact goals.
+The objective of this artefact is to showcase the platform's conceptual data model which contains the UML class diagram and additional business rules, specifying the relationships that are relevant to the database.
 
 ### 1. Class diagram
 
-> UML class diagram containing the classes, associations, multiplicity and roles.  
-> For each class, the attributes, associations and constraints are included in the class diagram.
+![UML Class diagram representing the conceptual data model](UML.png)
+
+          Figure 1: UML Class diagram representing the conceptual data model
 
 ### 2. Additional Business Rules
  
-> Business rules can be included in the UML diagram as UML notes or in a table in this section.
+| Identifier | Name          | Description                                                                                   |
+|------------|---------------|-----------------------------------------------------------------------------------------------|
+| BR13       | Proposed Tags | The name of the proposed tags can't be the same as an existing tag or an already proposed one |
+
+                Table 1: Table identifying Business Rules and its descriptions
 
 
 ---
@@ -165,8 +170,6 @@
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
-1. ..
 
 ***
 GROUP2111, DD/MM/2021
