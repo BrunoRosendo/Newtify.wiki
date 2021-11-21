@@ -317,7 +317,7 @@ Since all relations are in the Boyce–Codd Normal Form (BCNF), the relational s
 
 ```sql
 -----------------------------------------
--- Drop old schmema
+-- Drop old schema
 -----------------------------------------
 DROP DOMAIN IF EXISTS EMAIL CASCADE;
 DROP TYPE IF EXISTS PROPOSED_TAG_STATES CASCADE;
