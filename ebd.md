@@ -17,7 +17,8 @@ The objective of this artefact is to showcase the platform's conceptual data mod
 | Identifier | Name          | Description                                                                                   |
 |------------|---------------|-----------------------------------------------------------------------------------------------|
 | BR13       | Proposed Tags | The name of the proposed tags can't be the same as an existing tag or an already proposed one |
-| BR14       | Image Placeholders | If the user doesn't specify an image in the article's thumbnail or the user's profile then a placeholder will be used instead |
+| BR14       | Accepted Tags | A proposed tag becomes a regular tag when accepted by an administrator |
+| BR15       | Image Placeholders | If the user doesn't specify an image in the article's thumbnail or the user's profile then a placeholder will be used instead |
 
                 Table 1: Table identifying Business Rules and its descriptions
 
@@ -27,44 +28,201 @@ The objective of this artefact is to showcase the platform's conceptual data mod
 
 ## A5: Relational Schema, validation and schema refinement
 
-> Brief presentation of the artefact goals.
+This artefact contains the relational schema of the database, mapped from the conceptual data model. It also presents additional domains and the validation of the schema, by exposing functional dependencies and normal forms.
 
 ### 1. Relational Schema
 
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
-> Relation schemas are specified in the compact notation:  
+Relation schemas are specified in the compact notation:
 
-| Relation reference | Relation Compact Notation                        |
-| ------------------ | ------------------------------------------------ |
-| R01                | Table1(__id__, attribute NN)                     |
-| R02                | Table2(__id__, attribute → Table1 NN)            |
-| R03                | Table3(__id1__, id2 → Table2, attribute UK NN)   |
-| R04                | Table4((__id1__, __id2__) → Table3, id3, attribute CK attribute > 0) |
+| Relation Reference | Relation Compact Notation                                                                                                                                                                                                   |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- 
+| R01                | authenticated_user(<ins>id</ins>, name NN, email UK VALID_EMAIL, birth_date NN CK birth_date < CURRENT_TIMESTAMP, description, password NN, avatar, city, is_suspended NN DF false, reputation NN DF 0, country_code -> country NN) |
+| R02                | admin(<ins>user_id</ins> -> authenticated_user)    
+| R03                | suspension(<ins>id</ins>, reason NN, start DF CURRENT_TIMESTAMP, end NN CK end >= start, admin_id -> admin NN, user_id -> authenticated_user NN)                                                                                           |
+| R04                | report(<ins>id</ins>, reason NN, reported_at DF CURRENT_TIMESTAMP CK reported_at <= CURRENT_TIMESTAMP, is_closed DF false, reported_id -> authenticated_user NN, reporter_id -> authenticated_user CK reported_id != reporter_id)                                           |
+| R05                | country(<ins>code</ins>, name NN UK)                                                                                                                                                                                                 |
+| R06                | tag(<ins>id</ins>, name NN UK)                                                                                                                                                                                                       |
+| R07                | area_of_expertise(<ins>user_id</ins> -> authenticated_user, <ins>tag_id</ins> -> tag, reputation NN)                                                                                                                                          |
+| R08                | favorite_tag(<ins>user_id</ins> -> authenticated_user, <ins>tag_id</ins> -> tag)                                                                                                                                                              |
+| R09                | proposed_tag(<ins>id</ins>, name NN UK, proposed_at DF CURRENT_TIMESTAMP CK proposed_at <= CURRENT_TIMESTAMP, state NN DF Pending CK state in PROPOSED_TAG_STATES, user_id -> authenticated_user NN)                                                                                                              |
+| R10                | message(<ins>id</ins>, body NN, sent_at DF CURRENT_TIMESTAMP CK sent_at <= CURRENT_TIMESTAMP, sender_id -> authenticated_user NN, receiver_id -> authenticated_user NN)                                                                          |
+| R11                | follow(<ins>follower_id</ins> -> authenticated_user, <ins>followed_id</ins> -> authenticated_user)                                                                                                                                            |
+| R12                | content(<ins>id</ins>, body NN, published_at DF CURRENT_TIMESTAMP, is_edited DF false, likes DF 0 CK likes >= 0, dislikes DF 0 CK dislikes >= 0, author_id -> authenticated_user NN)                                                                 |
+| R13                | article(<ins>content_id</ins> -> content, title NN, thumbnail)                                                                                                                                                                       |
+| R14                | comment(<ins>content_id</ins> -> content, article_id -> article NN, parent_comment_id -> comment)                                                                                                                                    |
+| R15                | feedback(<ins>user_id</ins> -> authenticated_user, <ins>content_id</ins> -> content, is_like NN)                                                                                                                                               |
+| R16                | article_tag(<ins>article_id</ins> -> article, <ins>tag_id</ins> -> tag)                                                                                                                                                                       |
+| R17                | notification(<ins>id</ins>, date NN CK date <= CURRENT_TIMESTAMP, is_read DF false)
+| R18               | message_notification(<ins>id</ins> -> notification, msg -> message NN)
+| R19               | feedback_notification(<ins>id</ins> -> notification, fb_giver -> authenticated_user NN, rated_content -> content NN)
+| R20               | comment_notification(<ins>id</ins> -> notification, new_comment -> comment NN)
+
+Legend:
+- UK = UNIQUE KEY
+- NN = NOT NULL
+- DF = DEFAULT
+- CK = CHECK
 
 ### 2. Domains
 
-> The specification of additional domains can also be made in a compact form, using the notation:  
+Specification of additional domains:
 
 | Domain Name | Domain Specification           |
 | ----------- | ------------------------------ |
-| Today	      | DATE DEFAULT CURRENT_DATE      |
-| Priority    | ENUM ('High', 'Medium', 'Low') |
+| PROPOSED_TAG_STATES  | ENUM ('Pending', 'Accepted', 'Rejected') |
+| VALID_EMAIL | TEXT CHECK(VALUE LIKE '_%@_%.__%') |
 
 ### 3. Schema validation
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
 
-| **TABLE R01**   | User               |
-| --------------  | ---                |
-| **Keys**        | { id }, { email }  |
-| **Functional Dependencies:** |       |
-| FD0101          | id → {email, name} |
-| FD0102          | email → {id, name} |
-| ...             | ...                |
-| **NORMAL FORM** | BCNF               |
+| **Table R01** (authenticated_user) |                                                                                                                                       |
+|------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| **Keys**                           | {id}, {email}                                                                                                                                 |
+| **Functional Dependencies**        |                                                                                                                                               |
+| FD0101                             | {id} -> {name, email, birth_date, description, password, avatar, city, country_code, is_suspended, reputation} |
+| FD0102 | {email} -> {id, name, birth_date, description, password, avatar, city, country_code, is_suspended, reputation} |
+| **Normal Form**                    | BCNF                                                                                                                                          |
 
-> If necessary, description of the changes necessary to convert the schema to BCNF.  
-> Justification of the BCNF.  
+| **Table R02** (admin)       |   |
+|-----------------------------|-----------|
+| **Keys**                    | {user_id} |
+| **Functional Dependencies** |   none    |
+| **Normal Form**             | BCNF      |
+
+
+| **Table R03** (suspension)  |                                         |
+|-----------------------------|-------------------------------------------------|
+| **Keys**                    | {id}                                            |
+| **Functional Dependencies** |                                                 |
+| FD0301                      | {id} -> {reason, start, end, admin_id, user_id} |
+| **Normal Form**             | BCNF                                            |
+
+
+| **Table R04** (report)      |                                                            |
+|-----------------------------|--------------------------------------------------------------------|
+| **Keys**                    | {id}     |
+| **Functional Dependencies** |                                                                    |
+| FD0401                      | {id} -> {reason, reported_at, is_closed, reported_id, reporter_id} |
+| **Normal Form**             | BCNF                                                               |
+
+
+| **Table R05** (country)     |                  |
+|-----------------------------|------------------|
+| **Keys**                    | {code}, {name}   |
+| **Functional Dependencies** |                  |
+| FD0501                      | {code} -> {name} |
+| FD0502                      | {name} -> {code} |
+| **Normal Form**             | BCNF             |
+
+
+| **Table R06** (tag)         |         |
+|-----------------------------|----------------|
+| **Keys**                    | {id}, {name}   |
+| **Functional Dependencies** |                |
+| FD0601                      | {id} -> {name} |
+| FD0602                      | {name} -> {id} |
+| **Normal Form**             | BCNF           |
+
+
+| **Table R07** (area_of_expertise) |                            |
+|-----------------------------------|-----------------------------------|
+| **Keys**                          | {user_id, tag_id}                 |
+| **Functional Dependencies**       |                                   |
+| FD0701                            | {user_id, tag_id} -> {reputation} |
+| **Normal Form**                   | BCNF                              |
+
+| **Table R08** (favorite_tag) |            |
+|--------------------------------|-------------------|
+| **Keys**                       | {user_id, tag_id} |
+| **Functional Dependencies**    |     none          |
+| **Normal Form**                | BCNF              |
+
+| **Table R09** (proposed_tag) |                                      |
+|------------------------------|---------------------------------------------|
+| **Keys**                     |     {id}                                    |
+| **Functional Dependencies**  |                                             |
+| FD0901                       | {id} -> {name, proposed_at, state, user_id} |
+| **Normal Form**              | BCNF                                        |
+
+
+| **Table R10** (message)     |                                             |
+|-----------------------------|----------------------------------------------------|
+| **Keys**                    | {id}     |
+| **Functional Dependencies** |                                                    |
+| FD1001                      | {id} -> {body, sent_at, sender_id, receiver_id} |
+| **Normal Form**             | BCNF                                               |
+
+| **Table R11** (follow)      |                     |
+|-----------------------------|----------------------------|
+| **Keys**                    | {follower_id, followed_id} |
+| **Functional Dependencies** | none                       |
+| **Normal Form**             | BCNF                       |
+
+
+| **Table R12** (content)     | content                                                             |
+|-----------------------------|---------------------------------------------------------------------|
+| **Keys**                    | {id}                                                                |
+| **Functional Dependencies** |                                                                     |
+| FD1201                      | {id} -> {body, published_at, is_edited, likes, dislikes, author_id} |
+| **Normal Form**             | BCNF                                                                |
+
+| **Table R13** (article)     |                             |
+|-----------------------------|------------------------------------|
+| **Keys**                    | {content_id}                       |
+| **Functional Dependencies** |                                    |
+| FD1301                      | {content_id} -> {title, thumbnail} |
+| **Normal Form**             | BCNF                               |
+
+
+| **Table R14** (comment)     |                                          |
+|-----------------------------|-------------------------------------------------|
+| **Keys**                    | {content_id}                                    |
+| **Functional Dependencies** |                                                 |
+| FD1401                      | {content_id} -> {article_id, parent_comment_id} |
+| **Normal Form**             | BCNF                                            |
+
+| **Table R15** (feedback)    |                |
+|-----------------------------|-----------------------|
+| **Keys**                    | {user_id, content_id} |
+| **Functional Dependencies** |                       |
+| FD1501                      | {user_id, content_id} -> {is_like} |
+| **Normal Form**             | BCNF                  |
+
+
+| **Table R16** (article_tag) |               |
+|-----------------------------|----------------------|
+| **Keys**                    | {article_id, tag_id} |
+| **Functional Dependencies** |      none            |
+| **Normal Form**             | BCNF                 |
+
+| **Table R17** (notification)|                      |
+|-----------------------------|----------------------|
+| **Keys**                    | {id} |
+| **Functional Dependencies** |                      |
+| FD1701                      | {id} -> {date, is_read} |
+| **Normal Form**             | BCNF                 |
+
+| **Table R18** (message_notification)|                      |
+|-----------------------------|----------------------|
+| **Keys**                    | {id}                 |
+| **Functional Dependencies** |                      |
+| FD1801                      | {id} -> {msg}        |
+| **Normal Form**             | BCNF                 |
+
+| **Table R19** (feedback_notification)|                      |
+|-----------------------------|----------------------|
+| **Keys**                    | {id}                 |
+| **Functional Dependencies** |                      |
+| FD1901                      | {id} -> {fb_giver, rated_content} |
+| **Normal Form**             | BCNF                 |
+
+| **Table R20** (comment_notification)|                      |
+|-----------------------------|----------------------|
+| **Keys**                    | {id}                 |
+| **Functional Dependencies** |                      |
+| FD2001                      | {id} -> {new_comment}     |
+| **Normal Form**             | BCNF                 |
 
 
 ---
