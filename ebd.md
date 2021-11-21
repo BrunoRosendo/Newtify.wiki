@@ -315,7 +315,7 @@ Since all relations are in the Boyce–Codd Normal Form (BCNF), the relational s
 
 ### A.1. Database schema
 
-```
+```sql
 -----------------------------------------
 -- Drop old schmema
 -----------------------------------------
