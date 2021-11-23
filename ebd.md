@@ -242,10 +242,22 @@ Since all relations are in the Boyce–Codd Normal Form (BCNF), the relational s
 
 | **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
 | ------------------ | ------------- | ------------------------- | -------- |
-| R01                | Table1        | units|dozens|hundreds|etc | order per time |
-| R02                | Table2        | units|dozens|hundreds|etc | dozens per month |
-| R03                | Table3        | units|dozens|hundreds|etc | hundreds per day |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth |
+| R01      | authenticated_user    | tens of thousands     | dozens / day     |
+| R02      | admin                 | dozens                | units / year     |
+| R03      | suspension            | hundreds              | dozens / month   |
+| R04      | report                | hundreds              | dozens / week    |
+| R05      | country               | dozens                | almost none      |
+| R06      | tag                   | hundreds              | units / day      |
+| R07      | area_of_expertise     | tens of thousands     | dozens / day     |
+| R08      | favorite_tag          | tens of thousands     | dozens / day     |
+| R09      | message               | hundreds of thousands | hundreds / day   |
+| R10      | follow                | tens of thousands     | dozens / day     |
+| R11      | content               | tens of thousands     | hundreds / day   |
+| R12      | article               | thousands             | dozens / day     |
+| R13      | comment               | tens of thousands     | hundreds / day   |
+| R14      | feedback              | hundreds of thousands | hundreds / day   |
+| R15      | article_tag           | thousands             | dozens / day     |
+| R16      | notification          | hundreds of thousands | hundreds / day   |
 
 
 ### 2. Proposed Indices
