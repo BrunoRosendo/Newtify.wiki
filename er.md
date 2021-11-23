@@ -164,7 +164,7 @@ The following table contains the most important business rules of our system.
 
 | Identifier | Name                              | Description                                                                                                                                                                              |
 |------------|-----------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| BR01       | User interaction with own content | Users are free to comment their own news articles. However, they are not allowed to like or dislike them, as this could influence the outcome of their reputation and areas of expertise |
+| BR01       | User interaction with own content | Users are not allowed to like or dislike their own articles, as this could influence the outcome of their reputation and areas of expertise |
 | BR02       | Account deletion                  | When an account is deleted, the articles, comments and likes/dislikes they've published remain on the website, but anonymously                                                           |
 | BR03       | Account suspension visibility     | When an account is suspended, the articles and comments they've published remain on the website anonymously, unless the administrator decides to delete them                                          |
 | BR04       | Account suspension reason         | An administrator must only suspend a user in case of violation of Newtify's guidelines, and never for personal reasons                                                                   |
