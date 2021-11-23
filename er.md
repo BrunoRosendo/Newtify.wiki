@@ -76,7 +76,7 @@ For the Newtify Platform, consider the user stories that are presented in the fo
 | US007      | View profiles                  | high     | As a *User*, I want to view other users' profile, so that I can know more about them and see their articles                                                  |
 | US008      | See About Us                   | medium   | As a *User*, I want to visit the About Us page, so that I can see more information about the website and its creators                                        |
 | US009      | View guidelines                | medium   | As a *User*, I want to see the platform guidelines, so that I am aware of their rules and ideals                                                             |
-| US010      | Share articles                 | medium   | As a *User*, I want to be able to share articles in social media, so that I can show them to my friends                                                      |
+| US010      | Share articles                 | medium   | As a *User*, I want to be able to share articles in social media(Facebook, Twitter, Instagram), so that I can show them to my friends                                                      |
 | US011      | Check if content's been edited | low      | As a *User*, I want to see whether an article or comment has been edited, so that I know if there's been any change since its publication                    |
 | US012      | Consult FAQ                    | low      | As a *User*, I want to consult the FAQ page, so that I can clarify common questions                                                                          |
 
