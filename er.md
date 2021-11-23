@@ -287,4 +287,4 @@ GROUP2111, 26/10/2021
 
 * Jorge Costa, up201706518@fe.up.pt
 
-* Rui Alves, up201905853@fe.up.pt
+* Rui Alves, up201905853@fe.up.pt![actors](uploads/c444f9eeda0439ee4da211b7e22a3d9f/actors.png)
