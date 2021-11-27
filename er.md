@@ -273,9 +273,6 @@ Here are the wireframes of the most important pages of the website. Each one has
 ## Revision history
 
 Changes made to the first submission:
-- Merged the ProposedTag and Tag UML classes
-- Added `isRead` flag to messages in UML
-- Added UML relationsship between notification and the user who received it
 - Added social media to user stories
 - Removed what users can do in BR01
 
