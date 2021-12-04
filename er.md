@@ -120,12 +120,13 @@ For the Newtify Platform, consider the user stories that are presented in the fo
 | US220      | See Followed Users      | High     | As an <em>Authenticated User</em>, I want to be able to see a list of users that I follow, so that I can manage it                                               |
 | US221      | See Preferred Tags      | High     | As an <em>Authenticated User</em>, I want to be able to see my favorite tags, so that other users will see the tags that prefer                                  |
 | US222      | Change Preferred Tags   | High     | As an <em>Authenticated User</em>, I want to be able to choose, change or delete my preferred tags, so that my feed gets customized according to them            |
-| US223      | Notifications           | Medium   | As an <em>Authenticated User</em>, I want to be notified of new activity in my content, so that I can keep up with the feedback i receive                        |
-| US224      | Propose New Tags        | Medium   | As an <em>Authenticated User</em>, I want to be able to propose new tags to administrators, so that I can help with the improvement of the application           |
-| US225      | See Message Inbox       | Medium   | As an <em>Authenticated User</em>, I want to be able to see my messages Inbox, so that I can see the people I'm in contact with                                  |
-| US226      | Send Message            | Medium   | As an <em>Authenticated User</em>, I want to be able to send messages to other users, so that I can communicate with them                                        |
-| US227      | Receive Message         | Medium   | As an <em>Authenticated User</em>, I want to be able to receive messages from other users, so that they can communicate with me                                  |
-| US228      | See Message Thread      | Medium   | As an <em>Authenticated User</em>, I want to be able to see the thread of messages that I have with a user, so that I can see the conversation history          |
+| US223      | Report Users  | High   | As an <em>Authenticated User</em>, I want to be able to report other users, so that I can help to maintain the website's guidelines     |
+| US224      | Notifications           | Medium   | As an <em>Authenticated User</em>, I want to be notified of new activity in my content, so that I can keep up with the feedback i receive                        |
+| US225      | Propose New Tags        | Medium   | As an <em>Authenticated User</em>, I want to be able to propose new tags to administrators, so that I can help with the improvement of the application           |
+| US226      | See Message Inbox       | Medium   | As an <em>Authenticated User</em>, I want to be able to see my messages Inbox, so that I can see the people I'm in contact with                                  |
+| US227      | Send Message            | Medium   | As an <em>Authenticated User</em>, I want to be able to send messages to other users, so that I can communicate with them                                        |
+| US228      | Receive Message         | Medium   | As an <em>Authenticated User</em>, I want to be able to receive messages from other users, so that they can communicate with me                                  |
+| US229      | See Message Thread      | Medium   | As an <em>Authenticated User</em>, I want to be able to see the thread of messages that I have with a user, so that I can see the conversation history          |
 
             Table 4: Table identifying Athenticated User Stories and its descriptions
 #### 2.4. Administrator
@@ -275,6 +276,7 @@ Here are the wireframes of the most important pages of the website. Each one has
 Changes made to the first submission:
 - Added social media to user stories
 - Removed what users can do in BR01
+- Added User Story for reporting content
 
 ***
 
