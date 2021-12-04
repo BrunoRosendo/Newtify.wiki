@@ -43,7 +43,7 @@ There will also be an explanation of supplementary requirements, such as busines
 
 ### 1. Actors
 
-![Diagram identifying actors and their relationships](uploads/c444f9eeda0439ee4da211b7e22a3d9f/actors.png)
+![Diagram identifying actors and their relationships](actors.png)
 
               Figure 1: Diagram identifying actors and their relationships
 
@@ -70,10 +70,10 @@ For the Newtify Platform, consider the user stories that are presented in the fo
 | US001      | See Home feed                  | high     | As a *User*, I want to see a feed of news in the Home Page, so that I can view the currently trending articles                                               |
 | US002      | Read articles                  | high     | As a *User*, I want to open an article's page, so that I can read all the details about it                                                                   |
 | US003      | Read comments                  | high     | As a *User*, I want to read comments in an article, so that I can view other people's opinions and thoughts                                                  |
-| US004      | See likes/dislikes             | high     | As a *User*, I want to see how many likes and dislikes a given article or comment has, so that I can quickly understand how it was received by the community |
-| US005      | Search                         | high     | As a *User*, I want to search articles and profiles by diverse parameters, so that I can easily find what I desire                                           |
-| US006      | Filter                         | high     | As a *User*, I want to filter the feed, so that I can see articles which are more relevant to me (e.g by tag or release date)                                                            |
-| US007      | View profiles                  | high     | As a *User*, I want to view other users' profile, so that I can know more about them and see their articles                                                  |
+| US004      | Search                         | high     | As a *User*, I want to search articles and profiles by diverse parameters, so that I can easily find what I desire                                           |
+| US005      | Filter                         | high     | As a *User*, I want to filter the feed, so that I can see articles which are more relevant to me (e.g by tag or release date)                                                            |
+| US006      | View profiles                  | high     | As a *User*, I want to view other users' profile, so that I can know more about them and see their articles                                                  |
+| US007      | See likes/dislikes             | medium     | As a *User*, I want to see how many likes and dislikes a given article or comment has, so that I can quickly understand how it was received by the community |
 | US008      | See About Us                   | medium   | As a *User*, I want to visit the About Us page, so that I can see more information about the website and its creators                                        |
 | US009      | View guidelines                | medium   | As a *User*, I want to see the platform guidelines, so that I am aware of their rules and ideals                                                             |
 | US010      | Share articles                 | medium   | As a *User*, I want to be able to share articles in social media(Facebook, Twitter, Instagram), so that I can show them to my friends                                                      |
@@ -98,35 +98,35 @@ For the Newtify Platform, consider the user stories that are presented in the fo
 #### 2.3. Authenticated User
 | Identifier |           Name          | Priority | Description                                                                                                                                                      |
 |------------|:-----------------------:|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| US201      | Logout                  | High     | As an <em>Authenticated User</em>, I want to be able, so that I can log out of my account                                                                        |
-| US202      | View Personal Profile   | High     | As an <em>Authenticated User</em>, I want to be able to visit my own profile, so that I check what others can see about me (e.g username, posts, description...) |
-| US203      | Edit Personal Profile   | High     | As an <em>Authenticated User</em>, I want to be able to edit my own profile, so that I can update information (e.g changing password, username, avatar...)       |
-| US204      | Delete Account          | High     | As an <em>Authenticated User</em>, I want to be able to delete my account, so that I can erase my information on the system                                      |
-| US205      | Post Article            | High     | As an <em>Authenticated User</em>, I want to be able to post an article with specific tags, so that other users can see it                                       |
-| US206      | Edit Article            | High     | As an <em>Authenticated User</em>, I want to be able to edit an already posted article, so that I update information about it                                    |
-| US207      | Delete Article          | High     | As an <em>Authenticated User</em>, I want to be able to delete a previous post, so that an article I wrote is no longer visible to anyone                        |
-| US208      | Like Article            | High     | As an <em>Authenticated User</em>, I want to be able to like an article, so that I can provide a positive feedback to it                                         |
-| US209      | Dislike Article         | High     | As an <em>Authenticated User</em>, I want to be able to dislike an article, so that I can provide a negative feedback to it                                      |
-| US210      | Remove Like Article     | High     | As an <em>Authenticated User</em>, I want to be able to remove the like I gave on an article, so that I can remove my positive feedback about it                 |
-| US211      | Remove Dislike Article  | High     | As an <em>Authenticated User</em>, I want to be able to remove the dislike I gave on an article, so that I can remove my negative feedback about it              |
-| US212      | Remove Article Feedback | High     | As an <em>Authenticated User</em>, I want to be able to remove the feedback (like, dislike) I gave to an article, so that other users cannot see it anymore      |
-| US213      | See Customized Feed     | High     | As an <em>Authenticated User</em>, I want to be able to see my customized feed, so that I can see articles about my preferred tags and posted by Users I follow  |
-| US214      | Edit Comment            | High     | As an <em>Authenticated User</em>, I want to be able to edit a comment I made to an article, so that I change what other users can see about it  
-| US215      | Create Comment          | High     | As an <em>Authenticated User</em>, I want to be able to create a comment on an article, so that other users see my opinion about it                         |
-| US216      | Remove Comment          | High     | As an <em>Authenticated User</em>, I want to be able to remove a comment I made to an article, so that other users cannot see it anymore                         |
-| US217      | Comment Feedback        | High     | As an <em>Authenticated User</em>, I want to be able to give feedback (like, dislike and comment) to a comment, so that I can express my opinion about it        |
-| US218      | Follow User             | High     | As an <em>Authenticated User</em>, I want to be able to follow an Authenticated User, so that I can see his posts on my customized feed                          |
-| US219      | Unfollow User           | High     | As an <em>Authenticated User</em>, I want to be able to unfollow an Authenticated User, so that my customized feed is not influenced with it                     |
-| US220      | See Followed Users      | High     | As an <em>Authenticated User</em>, I want to be able to see a list of users that I follow, so that I can manage it                                               |
-| US221      | See Preferred Tags      | High     | As an <em>Authenticated User</em>, I want to be able to see my favorite tags, so that other users will see the tags that prefer                                  |
-| US222      | Change Preferred Tags   | High     | As an <em>Authenticated User</em>, I want to be able to choose, change or delete my preferred tags, so that my feed gets customized according to them            |
-| US223      | Report Users  | High   | As an <em>Authenticated User</em>, I want to be able to report other users, so that I can help to maintain the website's guidelines     |
-| US224      | Notifications           | Medium   | As an <em>Authenticated User</em>, I want to be notified of new activity in my content, so that I can keep up with the feedback i receive                        |
-| US225      | Propose New Tags        | Medium   | As an <em>Authenticated User</em>, I want to be able to propose new tags to administrators, so that I can help with the improvement of the application           |
-| US226      | See Message Inbox       | Medium   | As an <em>Authenticated User</em>, I want to be able to see my messages Inbox, so that I can see the people I'm in contact with                                  |
-| US227      | Send Message            | Medium   | As an <em>Authenticated User</em>, I want to be able to send messages to other users, so that I can communicate with them                                        |
-| US228      | Receive Message         | Medium   | As an <em>Authenticated User</em>, I want to be able to receive messages from other users, so that they can communicate with me                                  |
-| US229      | See Message Thread      | Medium   | As an <em>Authenticated User</em>, I want to be able to see the thread of messages that I have with a user, so that I can see the conversation history          |
+| US201      | Logout                  | high     | As an <em>Authenticated User</em>, I want to be able, so that I can log out of my account                                                                        |
+| US202      | View Personal Profile   | high     | As an <em>Authenticated User</em>, I want to be able to visit my own profile, so that I check what others can see about me (e.g username, posts, description...) |
+| US203      | Edit Personal Profile   | high     | As an <em>Authenticated User</em>, I want to be able to edit my own profile, so that I can update information (e.g changing password, username, avatar...)       |
+| US204      | Delete Account          | high     | As an <em>Authenticated User</em>, I want to be able to delete my account, so that I can erase my information on the system                                      |
+| US205      | Post Article            | high     | As an <em>Authenticated User</em>, I want to be able to post an article with specific tags, so that other users can see it                                       |
+| US206      | Edit Article            | high     | As an <em>Authenticated User</em>, I want to be able to edit an already posted article, so that I update information about it                                    |
+| US207      | Delete Article          | high     | As an <em>Authenticated User</em>, I want to be able to delete a previous post, so that an article I wrote is no longer visible to anyone                        |
+| US208      | See Customized Feed     | high     | As an <em>Authenticated User</em>, I want to be able to see my customized feed, so that I can see articles about my preferred tags and posted by Users I follow  |
+| US209      | Edit Comment            | high     | As an <em>Authenticated User</em>, I want to be able to edit a comment I made to an article, so that I change what other users can see about it  
+| US210      | Create Comment          | high     | As an <em>Authenticated User</em>, I want to be able to create a comment on an article, so that other users see my opinion about it                         |
+| US211      | Remove Comment          | high     | As an <em>Authenticated User</em>, I want to be able to remove a comment I made to an article, so that other users cannot see it anymore                         |
+| US212      | Follow User             | high     | As an <em>Authenticated User</em>, I want to be able to follow an Authenticated User, so that I can see his posts on my customized feed                          |
+| US213      | Unfollow User           | high     | As an <em>Authenticated User</em>, I want to be able to unfollow an Authenticated User, so that my customized feed is not influenced with it                     |
+| US214      | See Followed Users      | high     | As an <em>Authenticated User</em>, I want to be able to see a list of users that I follow, so that I can manage it                                               |
+| US215      | See Favorite Tags      | high     | As an <em>Authenticated User</em>, I want to be able to see my favorite tags, so that I can decide if I want to change them |
+| US216      | Change Favorite Tags   | high     | As an <em>Authenticated User</em>, I want to be able to choose, change or delete my favorite tags, so that my feed gets customized according to them            |
+| US217      | Report Users  | high   | As an <em>Authenticated User</em>, I want to be able to report other users, so that I can help to maintain the website's guidelines     |
+| US218      | Like Article            | medium     | As an <em>Authenticated User</em>, I want to be able to like an article, so that I can provide a positive feedback to it                                         |
+| US219      | Dislike Article         | medium     | As an <em>Authenticated User</em>, I want to be able to dislike an article, so that I can provide a negative feedback to it                                      |
+| US220      | Remove Like Article     | medium     | As an <em>Authenticated User</em>, I want to be able to remove the like I gave on an article, so that I can remove my positive feedback about it                 |
+| US221      | Remove Dislike Article  | medium     | As an <em>Authenticated User</em>, I want to be able to remove the dislike I gave on an article, so that I can remove my negative feedback about it              |
+| US222      | Comment Feedback        | medium     | As an <em>Authenticated User</em>, I want to be able to give feedback (like, dislike and comment) to a comment, so that I can express my opinion about it        |
+| US223      | Remove Comment Feedback | medium     | As an <em>Authenticated User</em>, I want to be able to remove the feedback (like, dislike) I gave to a comment, so that other users cannot see it anymore      |
+| US224      | Notifications           | medium   | As an <em>Authenticated User</em>, I want to be notified of new activity in my content, so that I can keep up with the feedback i receive                        |
+| US225      | Propose New Tags        | medium   | As an <em>Authenticated User</em>, I want to be able to propose new tags to administrators, so that I can help with the improvement of the application           |
+| US226      | See Message Inbox       | medium   | As an <em>Authenticated User</em>, I want to be able to see my messages Inbox, so that I can see the people I'm in contact with                                  |
+| US227      | Send Message            | medium   | As an <em>Authenticated User</em>, I want to be able to send messages to other users, so that I can communicate with them                                        |
+| US228      | Receive Message         | medium   | As an <em>Authenticated User</em>, I want to be able to receive messages from other users, so that they can communicate with me                                  |
+| US229      | See Message Thread      | medium   | As an <em>Authenticated User</em>, I want to be able to see the thread of messages that I have with a user, so that I can see the conversation history          |
 
             Table 4: Table identifying Athenticated User Stories and its descriptions
 #### 2.4. Administrator
@@ -138,7 +138,7 @@ For the Newtify Platform, consider the user stories that are presented in the fo
 | US303      | Delete comments        | high     | As an *Administrator*, I want to be able to delete comments, so that the system rules are maintained                                               |
 | US304      | See reports            | high     | As an *Administrator*, I want to be able to see the reports done by other users, so that I can analyze them and take measures about them         |
 | US305      | Unsuspend user account | high     | As an *Administrator*, I want to be able to unsuspend a user account, so that he can log in into it again                                       |
-| US306      | Accept/Reject news tags             | high     | As an *Administrator*, I want to be able to accept a new tag proposed by *Authenticated Users*, so that they can use it, or reject                        |
+| US306      | Accept/Reject news tags             | high     | As an *Administrator*, I want to be able to accept a new tag proposed by *Authenticated Users*, so that they can use it, or reject it                     |
 | US307      | Profile identification | high     | As an *Administrator*, I want to have an Identification on my profile, so that other users can see that I'm an *Administrator*                     |
 | US307      | Remove tag             | medium   | As an *Administrator*, I want to be able to remove an existing tag of the system, so that It cannot be used anymore                              |
 | US308      | See suspended users    | medium   | As an *Administrator*, I want to be able to see all the suspended users, so that I can manage the application suspensions                        |
@@ -277,6 +277,7 @@ Changes made to the first submission:
 - Added social media to user stories
 - Removed what users can do in BR01
 - Added User Story for reporting content
+- Changed feedback US's to medium priority
 
 ***
 
