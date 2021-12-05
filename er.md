@@ -278,6 +278,7 @@ Changes made to the first submission:
 - Removed what users can do in BR01
 - Added User Story for reporting content
 - Changed feedback US's to medium priority
+- Removed non-page components from sitemap
 
 ***
 
